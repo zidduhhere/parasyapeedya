@@ -1,26 +1,149 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Syne';
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/syne/v22/8vIS7w4qzmVxsWxjBZRjr0FKM_04uT6kR47NCV5Z.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Manrope';
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url('https://fonts.gstatic.com/s/manrope/v15/xn7_YHE41ni1AdIRqAuZuw1Bx9mbZk59FO_F87jxeN7B.woff2') format('woff2');
+}
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #FFFFFF;
+  --foreground: #0A0A0A;
+  --accent: #B80303;
+  --accent-light: #E53935;
+  --muted: #71717A;
+  --card: #F5F5F5;
+  --border: #E4E4E7;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-accent: var(--accent);
+  --color-accent-light: var(--accent-light);
+  --color-muted: var(--muted);
+  --color-card: var(--card);
+  --color-border: var(--border);
+  --font-heading: 'Syne', sans-serif;
+  --font-body: 'Manrope', sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: auto;
+  color-scheme: light;
+  overflow: auto;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  -webkit-appearance: none !important;
+  background: transparent !important;
+}
+
+*, html, body {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #FFFFFF;
+  color: #0A0A0A;
+  font-family: 'Manrope', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+a, button, [role="button"] {
+  cursor: none;
+}
+
+::selection {
+  background: var(--accent);
+  color: white;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (pointer: coarse) {
+  body, a, button, [role="button"] {
+    cursor: auto;
+  }
+}
+
+/* Glow pulse for contact CTA */
+@keyframes glow-pulse {
+  0% { text-shadow: 0 0 0 transparent; }
+  50% { text-shadow: 0 0 20px rgba(184, 3, 3, 0.35), 0 0 40px rgba(184, 3, 3, 0.15); }
+  100% { text-shadow: 0 0 8px rgba(184, 3, 3, 0.2); }
+}
+
+.email-glow:hover {
+  animation: glow-pulse 0.6s ease-out forwards;
+}
+
+/* Sliding underline for footer social links */
+.hover-underline-slide {
+  position: relative;
+}
+.hover-underline-slide::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.hover-underline-slide:hover::after {
+  transform: scaleX(1);
+}
+.hover-underline-slide:not(:hover)::after {
+  transform-origin: right;
+}
+
+/* 3D perspective for team cards */
+.perspective-card {
+  perspective: 600px;
+}
+.perspective-card > * {
+  transition: transform 0.15s ease-out;
+}
+
+/* Hamburger breathing hover */
+.hamburger-line {
+  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+              height 0.3s ease,
+              background 0.3s ease,
+              transform 0.3s ease;
+}
+
+/* ProjectDetail scroll indicator */
+@keyframes scrollPulse {
+  0%   { transform: translateY(-100%); }
+  50%  { transform: translateY(200%); }
+  100% { transform: translateY(-100%); }
 }
